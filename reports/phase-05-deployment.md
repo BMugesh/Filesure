@@ -40,11 +40,11 @@ Preconfigured in [vercel.json](file:///c:/Mugi/Projects/Filesure/vercel.json):
 |---|---|---|
 | Local production build & QA | **PASS** | All checks pass; dynamic `768px → 390px` chart shrink and instant `Log ↔ Linear` snap **verified live** (`0` console errors; [final_step_70.png](file:///C:/Users/Mugi/.gemini/antigravity/brain/69df22a3-f795-4ea5-b10a-d7ff0713c0b9/browser_evidence/5c4be1ad-5c7a-4fca-a376-2577cd4321b0/final_step_70.png)). |
 | GitHub plugin authentication | **Connected** | Signed in as `BMugesh` (`repo`, `read:org`, `gist`, `workflow`). |
-| Create / push GitHub repository | **PENDING LOCAL `gh.exe` / REMOTE** | The local `gh` shim reports `gh.exe` is not installed on `PATH` (neither in `Program Files\GitHub CLI` nor `LocalAppData\Programs\GitHub CLI`). Install with `winget install GitHub.cli` or add an empty repo remote and run `git push -u origin main`. |
+| Create / push GitHub repository | **PASS** | Pushed `main` to `https://github.com/BMugesh/Filesure.git` (tracking `origin/main`). |
 | Deploy to Vercel | **SKIPPED (User Requested)** | Explicitly skipped because the user's Vercel sits on a separate account. `vercel.json` remains preconfigured if deployed later. |
 | Public Vercel URL verification | **SKIPPED** | No public deployment URL exists or is claimed. |
 
-- **GitHub Repository URL:** *Ready to push under `BMugesh/filesure-tarangini-company-story` once `gh.exe` or remote URL is supplied.*
+- **GitHub Repository URL:** https://github.com/BMugesh/Filesure
 - **Vercel Deployment URL:** *Skipped per user instruction.*
 
 ## Steps to Complete Push & Live Deployment
