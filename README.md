@@ -83,6 +83,7 @@ Phase reports are maintained under [`reports/`](reports/):
 - [Phase 03 — FileSure Company Story Interface](reports/phase-03-interface.md)
 - [Phase 04 — Quality Assurance and Product Polish](reports/phase-04-testing.md)
 - [Phase 05 — GitHub and Vercel Deployment](reports/phase-05-deployment.md)
+- [Phase 06 — Final Submission and Interview Readiness](reports/phase-06-submission.md)
 
 ## Known Limitations
 
