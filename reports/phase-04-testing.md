@@ -44,7 +44,7 @@ Source SHA-256 confirmed unmodified: `BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C
 | 3 | Medium (UX Consistency) | Switching Display Unit (`₹ Crores` / `Exact ₹`) updated KPIs/charts/tables/governance/explorer, but `ExecutiveSummary` headline & bullets stayed in `₹ Lakhs`. | `ExecutiveSummary` read precomputed `lakhs` prose from `analysis.executiveNarrative`. | Exported `buildExecutiveNarrative(..., displayUnit)` and memoized in [ExecutiveSummary.tsx](file:///c:/Mugi/Projects/Filesure/src/components/ExecutiveSummary.tsx). | **Fixed & Verified** (RTL + browser QA: `₹0.18 Cr` → `₹11.25 Cr`) |
 | 4 | Medium (A11y) | Recharts `<ResponsiveContainer>` blocks lacked semantic accessible image labels. | Charts rendered raw `<div>` wrappers without `role="img"` / `aria-label`. | Wrapped all 3 charts in `<figure role="img" aria-label="…">` in [FinancialCharts.tsx](file:///c:/Mugi/Projects/Filesure/src/components/FinancialCharts.tsx). | **Fixed & Verified** (browser QA verified all 3 `<figure>` labels) |
 | 5 | Medium (Perf/Build) | Single JS chunk exceeded 500 kB (`836.84 kB`), triggering Vite build warning. | No Rollup `manualChunks` configured. | Added `recharts` & `data` (`zod`, `lucide-react`) manual chunks in [vite.config.ts](file:///c:/Mugi/Projects/Filesure/vite.config.ts). Removed empty `react-vendor` chunk discovered on first build. | **Fixed & Verified** (`0` build warnings) |
-| 6 | Low-Medium (UI) | Recharts bar animation lagged behind updated SVG X-axis ticks during dynamic `768px → 390px` viewport shrink and `Log ↔ Linear` switches. | Default Recharts transitions (`isAnimationActive={true}`) + un-debounced `ResponsiveContainer` resize. | Set `isAnimationActive={false}` on all `<Bar>` / `<Line>` series and `debounce={50}` on `<ResponsiveContainer>` in [FinancialCharts.tsx](file:///c:/Mugi/Projects/Filesure/src/components/FinancialCharts.tsx). | **Fixed; tests/build pass** *(dynamic resize gesture not re-run visually after final edit)* |
+| 6 | Low-Medium (UI) | Recharts bar animation lagged behind updated SVG X-axis ticks during dynamic `768px → 390px` viewport shrink and `Log ↔ Linear` switches. | Default Recharts transitions (`isAnimationActive={true}`) + un-debounced `ResponsiveContainer` resize. | Set `isAnimationActive={false}` on all `<Bar>` / `<Line>` series and `debounce={50}` on `<ResponsiveContainer>` in [FinancialCharts.tsx](file:///c:/Mugi/Projects/Filesure/src/components/FinancialCharts.tsx). | **Fixed & Verified live** (instant `Log↔Linear` snap + pixel-aligned `768→390` dynamic shrink; see `final_step_70.png`) |
 | 7 | Tooling | `@testing-library/react` & `@testing-library/jest-dom` failed typecheck/load due to missing `@testing-library/dom`. | `--legacy-peer-deps` skipped the peer dependency. | Installed `@testing-library/dom` in `devDependencies`. | **Fixed & Verified** |
 
 ## Test Results Matrix (Passed / Failed / Blocked / Untested)
@@ -80,11 +80,10 @@ Source SHA-256 confirmed unmodified: `BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C
 - Direct `page.evaluate()` script execution was unavailable inside the browser sandbox; horizontal overflow was instead measured rigorously via `html`/`body` `boundingBox()` widths against `viewportSize().width` plus horizontal `mouse.wheel(400, 0)` confirming `htmlBox.x === 0`.
 
 ### Untested / Deferred
-- Visual re-test of the **dynamic `768px → 390px` shrink gesture** after adding `isAnimationActive={false}` and `debounce={50}` (fix verified by `tsc`, `vitest`, and `vite build`; will also be re-checked live after Vercel deployment in Phase 05).
 - Physical iOS Safari / Android Chrome hardware testing (only desktop Chromium viewport emulation was performed).
 - Automated contrast ratio tooling (e.g., axe/Lighthouse) — contrast was reviewed manually via palette tokens and visual inspection.
 - Recharts `width(0) and height(0)` stderr notice inside `jsdom` (cosmetic test-runner artifact because jsdom lacks layout geometry; does not occur in real browsers).
-- End-to-end filesystem verification of the downloaded JSON file contents (Blob URL creation & `<a download>` click were verified via spy; live browser download inspection can be spot-checked in Phase 05).
+- End-to-end filesystem verification of the downloaded JSON file contents (Blob URL creation & `<a download>` click were verified via spy).
 
 ## Files Created or Modified
 

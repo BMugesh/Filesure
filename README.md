@@ -2,7 +2,7 @@
 
 A responsive, deterministic React + TypeScript web application that transforms fictional Indian company MCA-style filings (`filings.json` for **Tarangini Packaging Private Limited**) into a clear, source-traceable company story — built for Chartered Accountants, corporate lawyers, and business owners.
 
-> **Live Deployment URL:** *Pending Vercel deployment* — repository prepared locally on `main`; see [reports/phase-05-deployment.md](reports/phase-05-deployment.md) for deployment status and instructions.
+> **Live Deployment:** *Vercel deployment skipped (separate account).* Local production build verified cleanly across 360px, 390px, 768px, and 1440px viewports (`npm run build && npm run preview`). `vercel.json` is preconfigured if you wish to deploy later.
 
 > **Disclaimer:** The supplied dataset states: *"This company and every figure are made up."* No real company data, CIN, address, sector, or external MCA API is used.
 
@@ -88,5 +88,4 @@ Phase reports are maintained under [`reports/`](reports/):
 
 - Prototype operates exclusively on client-side JSON without backend storage, live MCA integration, or authentication.
 - `filings.json` omits CIN, registered office address, industry/NIC code, AGM dates, share face value, and authorized vs. paid-up capital classification — intentionally left absent rather than fabricated.
-- Dynamic `768px → 390px` shrink gesture visual re-test after disabling Recharts animations (`isAnimationActive={false}`) is queued alongside post-deployment live URL verification.
 - Physical iOS/Android device verification and automated Lighthouse/axe scoring have not yet been executed.

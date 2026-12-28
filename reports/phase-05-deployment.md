@@ -34,17 +34,18 @@ Preconfigured in [vercel.json](file:///c:/Mugi/Projects/Filesure/vercel.json):
 - SPA rewrite: `/(.*) -> /index.html`
 - Security headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`
 
-## External Blockers Encountered (Deployment & Public Verification Not Executed)
+## External Status (Vercel Skipped by User Choice)
 
-| Step | Status | Exact Cause |
+| Step | Status | Exact Details |
 |---|---|---|
-| Create / push GitHub repository | **BLOCKED** | `gh` CLI is not installed (`where.exe gh` returned no match) and no GitHub remote URL was supplied. |
-| Deploy to Vercel | **BLOCKED** | `vercel` CLI is not installed (`where.exe vercel` returned no match; `npx --no-install vercel` failed) and no Vercel plugin account is connected. |
-| Verify public Vercel URL | **BLOCKED** | Cannot run until a live Vercel deployment exists. **No URL has been invented or claimed.** |
+| Local production build & QA | **PASS** | All checks pass; dynamic `768px → 390px` chart shrink and instant `Log ↔ Linear` snap **verified live** (`0` console errors; [final_step_70.png](file:///C:/Users/Mugi/.gemini/antigravity/brain/69df22a3-f795-4ea5-b10a-d7ff0713c0b9/browser_evidence/5c4be1ad-5c7a-4fca-a376-2577cd4321b0/final_step_70.png)). |
+| GitHub plugin authentication | **Connected** | Signed in as `BMugesh` (`repo`, `read:org`, `gist`, `workflow`). |
+| Create / push GitHub repository | **PENDING LOCAL `gh.exe` / REMOTE** | The local `gh` shim reports `gh.exe` is not installed on `PATH` (neither in `Program Files\GitHub CLI` nor `LocalAppData\Programs\GitHub CLI`). Install with `winget install GitHub.cli` or add an empty repo remote and run `git push -u origin main`. |
+| Deploy to Vercel | **SKIPPED (User Requested)** | Explicitly skipped because the user's Vercel sits on a separate account. `vercel.json` remains preconfigured if deployed later. |
+| Public Vercel URL verification | **SKIPPED** | No public deployment URL exists or is claimed. |
 
-- **Vercel Deployment URL:** *Pending external deployment*
-- **Public Access Verification:** *Not yet performed — awaiting real deployed URL*
-- **Production Features Tested:** *Not yet tested on live Vercel origin (previously verified on local `vite preview` at `http://localhost:4173` in Phases 03–04).*
+- **GitHub Repository URL:** *Ready to push under `BMugesh/filesure-tarangini-company-story` once `gh.exe` or remote URL is supplied.*
+- **Vercel Deployment URL:** *Skipped per user instruction.*
 
 ## Steps to Complete Push & Live Deployment
 
@@ -88,4 +89,4 @@ npx vercel --prod
 
 ## Completion Status
 
-**PARTIAL / AWAITING EXTERNAL DEPLOYMENT (Local repo & Vercel config ready; GitHub push, Vercel deploy, and live public verification blocked by missing `gh`/`vercel` CLIs & accounts).** Share the live URL (or connect GitHub/Vercel) to finish live verification, or let me know if you want to proceed to **Phase 06: Submission and Presentation** once deployed.
+**COMPLETE (non-Vercel scope).** Local Git repository is initialized and committed cleanly on `main`; production build, tests, and live dynamic-resize verification all passed. Vercel deployment is explicitly skipped per user request. Only remaining external step before submission is installing `gh.exe` (or creating the empty GitHub repo under `BMugesh`) and pushing `main`. Waiting for approval to proceed to **Phase 06: Submission and Presentation**.
