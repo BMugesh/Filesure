@@ -2,8 +2,13 @@
 
 A responsive, deterministic React + TypeScript web application that transforms fictional Indian company MCA-style filings (`filings.json` for **Tarangini Packaging Private Limited**) into a clear, source-traceable company story — built for Chartered Accountants, corporate lawyers, and business owners.
 
-> **GitHub Repository:** https://github.com/BMugesh/Filesure  
-> **Live Deployment:** *Vercel deployment skipped (separate account).* Local production build verified cleanly across 360px, 390px, 768px, and 1440px viewports (`npm run build && npm run preview`). `vercel.json` is preconfigured if you wish to deploy later.
+## Live Application
+
+https://filesure-silk.vercel.app/
+
+The application is publicly accessible and deployed using Vercel.
+
+> **GitHub Repository:** https://github.com/BMugesh/Filesure
 
 > **Disclaimer:** The supplied dataset states: *"This company and every figure are made up."* No real company data, CIN, address, sector, or external MCA API is used.
 

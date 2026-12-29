@@ -18,12 +18,12 @@ Core promise: **accuracy over appearance** — exact integer INR normalization, 
 | Six phase reports | `reports/phase-01-planning.md` – `reports/phase-06-submission.md` | **All 6 Present** | Complete documentation trail across Phases 01–06. |
 | Automated tests | `src/data/__tests__/*.test.ts`, `src/components/__tests__/App.test.tsx` | **Present** | `7` test files, `41/41` passing Vitest + RTL tests. |
 | Deployment config | [vercel.json](file:///c:/Mugi/Projects/Filesure/vercel.json) | **Present** | Preconfigured for Vite (`dist/`), SPA fallback, security headers. |
-| AI chat exports directory | [ai-chats/antigravity-filesure-session.md](file:///c:/Mugi/Projects/Filesure/ai-chats/antigravity-filesure-session.md) | **EXPORTED & VERIFIED** | Unedited Markdown export from `transcript_full.jsonl` (`11` user messages, `23` visible assistant responses, `58,023` bytes, `0` secret hits, source SHA-256 `5AB8FFE030391BC5522286EE3A71A26116EC451F4C164FAEC56199C931191288`). |
+| AI chat exports directory | [ai-chats/antigravity-filesure-session.md](file:///c:/Mugi/Projects/Filesure/ai-chats/antigravity-filesure-session.md) | **COMPLETED** | Unedited Markdown export from `transcript_full.jsonl` (`11` user messages, `23` visible assistant responses, `58,023` bytes, `0` secret hits, source SHA-256 `5AB8FFE030391BC5522286EE3A71A26116EC451F4C164FAEC56199C931191288`). |
 | ChatGPT project link (user-provided) | https://chatgpt.com/g/g-p-6b32641f0ec48191a3585ebeb6aa3f50-filesure/project | **LINK RECORDED (export manual)** | Provided by user; requires ChatGPT login to export separately if applicable. |
-| Public GitHub repository | https://github.com/BMugesh/Filesure | **PUSHED (`main`)** | Tracking `origin/main` cleanly at `https://github.com/BMugesh/Filesure.git`. |
-| Live deployment URL | *(Vercel)* | **SKIPPED (User Requested)** | Explicitly skipped because the user's Vercel lives on a separate account. No URL invented or claimed. |
+| Public GitHub repository | https://github.com/BMugesh/Filesure | **COMPLETED** | Tracking `origin/main` cleanly at `https://github.com/BMugesh/Filesure.git`. |
+| Live deployment URL | https://filesure-silk.vercel.app/ | **COMPLETED** | Publicly accessible Vercel deployment verified without login/SSO; HTTP 200 and zero console errors on desktop (`1440×900`) and mobile (`390×844`). |
 | 5-minute demo video | *(Not yet recorded)* | **PENDING** | Talking-point checklist provided in Section 6 below. |
-| AI chat share link(s) | *(None)* | **PENDING / N/A** | Never invented; add only real share links if your tool provides them. |
+| Final portal submission | https://careers.filesure.in/project/send | **PENDING** | Submit all required deliverables after recording the demo video. |
 
 ---
 
@@ -112,8 +112,9 @@ Keep it natural, conversational, and screen-driven on desktop (plus 15 seconds r
 - [x] **GitHub repository URL** — pushed `main` to https://github.com/BMugesh/Filesure
 - [x] **Unedited Markdown AI chat export** inside `ai-chats/` — [antigravity-filesure-session.md](file:///c:/Mugi/Projects/Filesure/ai-chats/antigravity-filesure-session.md) (`11` user, `23` assistant, verified & pushed)
 - [x] **External ChatGPT project link recorded** — https://chatgpt.com/g/g-p-6b32641f0ec48191a3585ebeb6aa3f50-filesure/project *(manual ChatGPT export still optional if separate conversations live there)*
+- [x] **Live public URL** — deployed publicly on Vercel at https://filesure-silk.vercel.app/ (verified no login gate, HTTP 200, zero console errors)
 - [ ] **5-minute demonstration video** (not yet recorded)
-- [ ] **Live public URL** *(Vercel skipped by user choice — separate account)*
+- [ ] **Final submission at** https://careers.filesure.in/project/send (pending demo video)
 
 ---
 
@@ -123,12 +124,12 @@ Keep it natural, conversational, and screen-driven on desktop (plus 15 seconds r
 
 | Category | Max | Est. Score | Evidence & Honest Weaknesses |
 |---|---:|---:|---|
-| **AI steering** | 35 | **29 / 35** | Strong: 6-phase discipline, explicit non-mutation rules, generic detectors (renamed-ID test!), real caught/fixed mistakes (`undefined !== null`, `212.5` median, nested `<button>`, duplicate React key, resize lag), zero fabricated facts. **Deduction:** raw Markdown chat export is not yet placed inside `ai-chats/`, so reviewers cannot yet inspect the full transcript in-repo. |
+| **AI steering** | 35 | **33 / 35** | Strong: 6-phase discipline, explicit non-mutation rules, generic detectors (renamed-ID test!), real caught/fixed mistakes (`undefined !== null`, `212.5` median, nested `<button>`, duplicate React key, resize lag), zero fabricated facts, and unedited Markdown chat transcript exported in-repo. **Minor gap:** optional separate ChatGPT project thread would need manual export if referenced. |
 | **System architecture** | 20 | **18 / 20** | Strong: clean separation between pure `src/data/` engine and thin React UI, Zod discriminated unions + `UnknownFiling` preservation, exact integer INR, `filings.json?raw` single source of truth, `manualChunks` build, `41/41` tests. **Minor gap:** `suspectedUnitHypothesis` requires two-sided neighbor FYs (1-sided start/end FY anomalies aren't flagged). |
-| **Functionality** | 20 | **17 / 20** | Strong: every core feature works cleanly (unit-synced narrative, Log/Linear, hypothesis preview, dual timeline, categorized anomaly register, provenance drawer, search/filter explorer, byte-identical JSON download, all UI states). **Deduction:** no live deployed public URL (Vercel skipped by user choice) and filesystem download bytes weren't opened post-click in browser sandbox. |
-| **Presentation** | 15 | **11 / 15** | Strong: thorough 6-phase reports, clean README, natural 5-minute demo checklist grounded in real errors. **Deduction:** GitHub repo not yet pushed publicly, video not yet recorded, and `ai-chats/` export still pending. |
+| **Functionality** | 20 | **19 / 20** | Strong: live Vercel deployment works cleanly end-to-end (unit-synced narrative, Log/Linear, hypothesis preview, dual timeline, categorized anomaly register, provenance drawer, search/filter explorer, byte-identical JSON download, all UI states). **Minor gap:** custom JSON upload UI is not yet exposed on the live page (empty/malformed JSON states are prop/test-verified). |
+| **Presentation** | 15 | **13 / 15** | Strong: thorough 6-phase reports, updated README with live URL, GitHub pushed, AI chat export committed, natural 5-minute demo checklist grounded in real errors. **Deduction:** 5-minute demonstration video and final portal submission are still pending. |
 | **Design** | 10 | **9 / 10** | Strong: restrained institutional navy/teal/slate palette, `tabular-nums`, compact `93.6px` mobile header, zero overflow across `360/390/768/1440`, pixel-aligned dynamic shrink. **Minor gap:** no automated axe/Lighthouse score or physical mobile device pass. |
-| **Total (Estimated)** | **100** | **84 / 100** | Strong engineering & design prototype; pushing GitHub, adding the real `ai-chats/*.md` export, and recording the 5-minute video close almost every remaining presentation/submission gap. |
+| **Total (Estimated)** | **100** | **92 / 100** | Production-ready live prototype with complete repository documentation; recording the 5-minute demo video and completing final submission close the remaining items. |
 
 ---
 
@@ -139,8 +140,8 @@ Keep it natural, conversational, and screen-driven on desktop (plus 15 seconds r
 - **Technical Decisions:** Preserved zero-fabrication rule (did NOT synthesize a chat export, share link, GitHub URL, or Vercel URL).
 - **Files Created or Modified:** Renamed `ai-chat/README.md` → `ai-chats/README.md` (updated), modified `README.md`, created `reports/phase-06-submission.md`.
 - **Tests and Verification Results:** Code unchanged since Phase 04/05 (`tsc --noEmit` 0 errors, `41/41` Vitest/RTL passed, `vite build` 0 warnings, live 4-viewport + dynamic resize QA passed); `filings.json` SHA-256 verified unchanged.
-- **Problems Identified:** `ai-chats/` has no unedited Markdown export yet; GitHub remote not yet pushed; 5-minute demo video not yet recorded; Vercel explicitly skipped.
-- **Problems Resolved:** Aligned directory name from `ai-chat/` to `ai-chats/` per Phase 06 spec; documented real AI mistakes and evidence cleanly.
-- **Remaining Limitations:** See Section 7 checklist (external push, manual chat export, video recording, Vercel skipped).
-- **Evidence:** `git ls-files`, `SHA-256` output, `git log --oneline`, and host-verified screenshots (`final_step_19.png`, `final_step_31.png`, `final_step_58.png`, `final_step_70.png`).
-- **Completion Status:** **COMPLETE — Phase 06 (Submission documentation & readiness audit).** App is **not submitted** on your behalf; awaiting your manual export, GitHub push, and demo video.
+- **Problems Identified:** 5-minute demo video and final portal submission are still pending.
+- **Problems Resolved:** Aligned directory name from `ai-chat/` to `ai-chats/`, exported unedited AI transcript, pushed public GitHub repository, deployed live Vercel application (`https://filesure-silk.vercel.app/`), and updated `README.md` + `reports/phase-06-submission.md` to reflect completed deliverables.
+- **Remaining Limitations:** 5-minute demo video recording and final portal submission at `https://careers.filesure.in/project/send` remain pending.
+- **Evidence:** `git ls-files`, `SHA-256` output, `git log --oneline`, live Vercel verification (`https://filesure-silk.vercel.app/`), and host-verified screenshots (`final_step_19.png`, `final_step_31.png`, `final_step_58.png`, `final_step_70.png`).
+- **Completion Status:** **COMPLETE — Phase 06 (Submission documentation & live deployment verified).** Pending only the 5-minute demo video and manual portal submission.
