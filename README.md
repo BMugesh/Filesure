@@ -26,6 +26,7 @@ The application is publicly accessible and deployed using Vercel.
 - **Data Quality & Anomaly Register:** Generic rule-based detectors (zero hardcoded filing IDs) clearly separating **`Data Errors`**, **`Warnings`**, and **`Business Observations`**, with detection reason, handling decision, calculation impact, and verification status.
 - **Governance, Equity & Debt:** Derived board composition, chronological director changes, incorporation capital (explicitly noting unspecified authorized/paid-up class), share allotment (`S1077`, implied `₹300/share`), shareholder continuity grid, and Sample Bank loan conflict (`S1102` vs `S1190`).
 - **Original Filings Explorer & Byte-Identical JSON Export:** Searchable, filterable, expandable table preserving all **19 original source records** (including duplicate `S1081` and superseded `S1166`), slide-over/bottom-sheet JSON provenance drawer, and one-click download of unmodified `filings.json`.
+- **Custom JSON Upload & Edge-Case Tester:** Upload a `.json` file (max 5 MB) or paste raw JSON to test empty, malformed, wrong-schema, or large datasets directly in the browser — with one-click reset back to the original Tarangini sample.
 
 ## Technology Stack
 
@@ -76,7 +77,7 @@ npm run dev
 
 ```bash
 npm run typecheck   # TypeScript strict check
-npm test            # Vitest unit, edge-case & React Testing Library suites (41 tests)
+npm test            # Vitest unit, edge-case & React Testing Library suites (43 tests)
 npm run build       # Production build (dist/)
 npm run preview     # Serve production bundle locally
 ```

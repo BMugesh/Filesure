@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, FileJson, FolderOpen, Loader2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FileJson, FolderOpen, Loader2, RotateCcw, Upload } from 'lucide-react';
 import type { AnomalyRecord } from '../data';
 
 export function LoadingState() {
@@ -22,31 +22,57 @@ export function LoadingState() {
 export function EmptyCompanyState({
   companyName,
   onDownload,
+  onUploadJson,
+  onResetSample,
 }: {
   companyName: string | null;
   onDownload?: () => void;
+  onUploadJson?: () => void;
+  onResetSample?: () => void;
 }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
       <div className="rounded-lg border border-line bg-surface p-8 text-center">
         <FolderOpen className="mx-auto h-8 w-8 text-ink-faint" aria-hidden="true" />
-        <h1 className="mt-4 text-lg font-semibold text-ink">
+        <h1 className="mt-4 break-words text-lg font-semibold text-ink">
           {companyName ?? 'Company'} has no filing records
         </h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
           The uploaded dataset contains an empty filings list. No financial metrics, timeline
           events, or anomaly findings can be generated yet.
         </p>
-        {onDownload && (
-          <button
-            type="button"
-            onClick={onDownload}
-            className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
-          >
-            <FileJson className="h-4 w-4" aria-hidden="true" />
-            Download Original JSON
-          </button>
-        )}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          {onUploadJson && (
+            <button
+              type="button"
+              onClick={onUploadJson}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-hover"
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              Try Another JSON
+            </button>
+          )}
+          {onResetSample && (
+            <button
+              type="button"
+              onClick={onResetSample}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Reset to Sample
+            </button>
+          )}
+          {onDownload && (
+            <button
+              type="button"
+              onClick={onDownload}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
+            >
+              <FileJson className="h-4 w-4" aria-hidden="true" />
+              Download Original JSON
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -55,9 +81,13 @@ export function EmptyCompanyState({
 export function InvalidJsonState({
   anomalies,
   onDownload,
+  onUploadJson,
+  onResetSample,
 }: {
   anomalies: AnomalyRecord[];
   onDownload?: () => void;
+  onUploadJson?: () => void;
+  onResetSample?: () => void;
 }) {
   const first = anomalies[0];
   return (
@@ -71,20 +101,42 @@ export function InvalidJsonState({
             <h1 className="text-lg font-semibold text-ink">
               {first?.title ?? 'Unable to parse filing dataset'}
             </h1>
-            <p className="mt-2 text-sm text-ink-muted">
+            <p className="mt-2 break-words text-sm text-ink-muted">
               {first?.explanation ??
                 'The supplied JSON input did not pass envelope validation and could not be rendered.'}
             </p>
-            {onDownload && (
-              <button
-                type="button"
-                onClick={onDownload}
-                className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
-              >
-                <FileJson className="h-4 w-4" aria-hidden="true" />
-                Download Raw Input
-              </button>
-            )}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              {onUploadJson && (
+                <button
+                  type="button"
+                  onClick={onUploadJson}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-navy px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-hover"
+                >
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                  Try Another JSON
+                </button>
+              )}
+              {onResetSample && (
+                <button
+                  type="button"
+                  onClick={onResetSample}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Reset to Sample
+                </button>
+              )}
+              {onDownload && (
+                <button
+                  type="button"
+                  onClick={onDownload}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
+                >
+                  <FileJson className="h-4 w-4" aria-hidden="true" />
+                  Download Raw Input
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

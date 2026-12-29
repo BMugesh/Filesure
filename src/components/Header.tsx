@@ -1,4 +1,4 @@
-import { Calendar, Download, FileStack, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Calendar, Download, FileStack, ShieldAlert, ShieldCheck, Upload } from 'lucide-react';
 import type { CompanyAnalysis } from '../data';
 import { formatDisplayDate } from '../utils/format';
 
@@ -23,11 +23,13 @@ export function Header({
   analysis,
   activeSection,
   onDownload,
+  onOpenUpload,
   downloadNotice,
 }: {
   analysis: CompanyAnalysis;
   activeSection: NavSectionId;
   onDownload: () => void;
+  onOpenUpload?: () => void;
   downloadNotice: string | null;
 }) {
   const firstFy = analysis.financialYears[0]?.fy;
@@ -110,6 +112,17 @@ export function Header({
               <span className="hidden text-xs font-medium text-teal sm:inline" role="status">
                 {downloadNotice}
               </span>
+            )}
+            {onOpenUpload && (
+              <button
+                type="button"
+                onClick={onOpenUpload}
+                aria-label="Upload custom JSON"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:px-3 sm:py-2 sm:text-sm"
+              >
+                <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden md:inline">Upload JSON</span>
+              </button>
             )}
             <button
               type="button"

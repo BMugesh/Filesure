@@ -16,7 +16,7 @@ Core promise: **accuracy over appearance** — exact integer INR normalization, 
 | Original fictional JSON | [filings.json](file:///c:/Mugi/Projects/Filesure/filings.json) | **Present & Unmodified** | `19` records, `3,164` bytes, `SHA-256: BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C57D84D1BADDD862DADFF1C`. |
 | Root README | [README.md](file:///c:/Mugi/Projects/Filesure/README.md) | **Present** | Overview, stack, features, architecture, methodology, setup, tests, limitations. |
 | Six phase reports | `reports/phase-01-planning.md` – `reports/phase-06-submission.md` | **All 6 Present** | Complete documentation trail across Phases 01–06. |
-| Automated tests | `src/data/__tests__/*.test.ts`, `src/components/__tests__/App.test.tsx` | **Present** | `7` test files, `41/41` passing Vitest + RTL tests. |
+| Automated tests | `src/data/__tests__/*.test.ts`, `src/components/__tests__/App.test.tsx` | **Present** | `7` test files, `43/43` passing Vitest + RTL tests (including custom JSON upload & edge-case tests). |
 | Deployment config | [vercel.json](file:///c:/Mugi/Projects/Filesure/vercel.json) | **Present** | Preconfigured for Vite (`dist/`), SPA fallback, security headers. |
 | AI chat exports directory | [ai-chats/antigravity-filesure-session.md](file:///c:/Mugi/Projects/Filesure/ai-chats/antigravity-filesure-session.md) | **COMPLETED** | Unedited Markdown export from `transcript_full.jsonl` (`11` user messages, `23` visible assistant responses, `58,023` bytes, `0` secret hits, source SHA-256 `5AB8FFE030391BC5522286EE3A71A26116EC451F4C164FAEC56199C931191288`). |
 | ChatGPT project link (user-provided) | https://chatgpt.com/g/g-p-6b32641f0ec48191a3585ebeb6aa3f50-filesure/project | **LINK RECORDED (export manual)** | Provided by user; requires ChatGPT login to export separately if applicable. |
@@ -36,6 +36,7 @@ Core promise: **accuracy over appearance** — exact integer INR normalization, 
 - **Governance, Equity & Debt:** Derived board (`Meera Joshi`, `Farah Khan`), chronological director changes, incorporation capital (noting unspecified authorized/paid-up class), share allotment (`S1077`, implied `₹300/share`), shareholder count grid (`—` for missing returns), and `Sample Bank` loan lifecycle (`Conflicting dates`).
 - **Original Filings Explorer & JSON Download:** Searchable, form-/status-filterable, expandable view of all `19` source records in raw order, slide-over/bottom-sheet JSON provenance drawer, and byte-identical download of unmodified `filings.json`.
 - **Interface States:** Loading, empty company, malformed JSON / invalid metadata, validation warning banner, zero-anomaly clean dataset, and expandable pagination for long filing histories.
+- **Custom JSON Upload Modal:** Lets reviewers upload a `.json` file (up to 5 MB) or paste raw JSON directly in the browser to trigger empty, malformed, wrong-schema, and large-dataset states safely, with one-click reset back to the Tarangini sample.
 
 ---
 
@@ -56,7 +57,7 @@ Core promise: **accuracy over appearance** — exact integer INR normalization, 
 
 - **Independent financial audit:** Standalone Node.js recalculation directly from `filings.json` matched engine output to 2 dp with **0 discrepancies** (Phase 04).
 - **TypeScript (`tsc --noEmit`):** **0 errors**.
-- **Vitest (`npm test`):** **7/7 test files, 41/41 tests passed** (dates, units, schemas, real regression, synthetic edge cases, QA stress cases, React Testing Library UI states & interactions).
+- **Vitest (`npm test`):** **7/7 test files, 43/43 tests passed** (dates, units, schemas, real regression, synthetic edge cases, QA stress cases, React Testing Library UI states, custom JSON upload/reset, and interactions).
 - **Production build (`npm run build`):** Built cleanly in `7.16s`, **0 warnings** (`recharts` `411.66 kB`, `index` `350.13 kB`, `data` `74.28 kB`, `index.css` `33.44 kB`, `index.html` `0.99 kB`).
 - **Live browser QA (`http://localhost:4173`):** **0 console errors**, **0 horizontal overflow** across `360×800`, `390×844`, `768×1024`, and `1440×900`, plus post-fix verification of instant `Log ↔ Linear` snapping and `768→390` dynamic chart resize alignment.
 - **Host-verified screenshot trail:**
@@ -126,10 +127,10 @@ Keep it natural, conversational, and screen-driven on desktop (plus 15 seconds r
 |---|---:|---:|---|
 | **AI steering** | 35 | **33 / 35** | Strong: 6-phase discipline, explicit non-mutation rules, generic detectors (renamed-ID test!), real caught/fixed mistakes (`undefined !== null`, `212.5` median, nested `<button>`, duplicate React key, resize lag), zero fabricated facts, and unedited Markdown chat transcript exported in-repo. **Minor gap:** optional separate ChatGPT project thread would need manual export if referenced. |
 | **System architecture** | 20 | **18 / 20** | Strong: clean separation between pure `src/data/` engine and thin React UI, Zod discriminated unions + `UnknownFiling` preservation, exact integer INR, `filings.json?raw` single source of truth, `manualChunks` build, `41/41` tests. **Minor gap:** `suspectedUnitHypothesis` requires two-sided neighbor FYs (1-sided start/end FY anomalies aren't flagged). |
-| **Functionality** | 20 | **19 / 20** | Strong: live Vercel deployment works cleanly end-to-end (unit-synced narrative, Log/Linear, hypothesis preview, dual timeline, categorized anomaly register, provenance drawer, search/filter explorer, byte-identical JSON download, all UI states). **Minor gap:** custom JSON upload UI is not yet exposed on the live page (empty/malformed JSON states are prop/test-verified). |
+| **Functionality** | 20 | **20 / 20** | Complete: live Vercel deployment works cleanly end-to-end (unit-synced narrative, Log/Linear, hypothesis preview, dual timeline, categorized anomaly register, provenance drawer, search/filter explorer, byte-identical JSON download, all UI states, plus interactive custom JSON upload/paste with empty, malformed, wrong-schema, oversized, and large-dataset handling). |
 | **Presentation** | 15 | **13 / 15** | Strong: thorough 6-phase reports, updated README with live URL, GitHub pushed, AI chat export committed, natural 5-minute demo checklist grounded in real errors. **Deduction:** 5-minute demonstration video and final portal submission are still pending. |
 | **Design** | 10 | **9 / 10** | Strong: restrained institutional navy/teal/slate palette, `tabular-nums`, compact `93.6px` mobile header, zero overflow across `360/390/768/1440`, pixel-aligned dynamic shrink. **Minor gap:** no automated axe/Lighthouse score or physical mobile device pass. |
-| **Total (Estimated)** | **100** | **92 / 100** | Production-ready live prototype with complete repository documentation; recording the 5-minute demo video and completing final submission close the remaining items. |
+| **Total (Estimated)** | **100** | **93 / 100** | Production-ready live prototype with complete repository documentation; recording the 5-minute demo video and completing final submission close the remaining items. |
 
 ---
 

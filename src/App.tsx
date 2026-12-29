@@ -8,6 +8,7 @@ import {
 } from './data';
 import { AnomalyCenter } from './components/AnomalyCenter';
 import { CompanyTimeline } from './components/CompanyTimeline';
+import { CustomJsonModal } from './components/CustomJsonModal';
 import { ExecutiveSummary } from './components/ExecutiveSummary';
 import { FilingsExplorer } from './components/FilingsExplorer';
 import { FinancialCharts } from './components/FinancialCharts';
@@ -24,16 +25,39 @@ export function App({
   initialAnalysis?: CompanyAnalysis;
   isLoading?: boolean;
 }) {
+  const [customSource, setCustomSource] = useState<{
+    rawText: string;
+    label: string;
+  } | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+
   const analysis = useMemo(() => {
+    if (customSource) return analyzeFilingsJson(customSource.rawText);
     if (initialAnalysis) return initialAnalysis;
     return analyzeFilingsJson(getBundledRawJsonText());
-  }, [initialAnalysis]);
+  }, [initialAnalysis, customSource]);
 
   const [displayUnit, setDisplayUnit] = useState<MonetaryUnit>('lakhs');
   const [showHypothesis, setShowHypothesis] = useState(false);
   const [selectedRecords, setSelectedRecords] = useState<NormalizedFiling[] | null>(null);
   const [activeSection, setActiveSection] = useState<NavSectionId>('overview');
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+
+  const isCustomDataset = customSource !== null;
+
+  const handleLoadCustomJson = (rawText: string, label: string) => {
+    setCustomSource({ rawText, label });
+    setShowHypothesis(false);
+    setSelectedRecords(null);
+    setActiveSection('overview');
+  };
+
+  const handleResetSample = () => {
+    setCustomSource(null);
+    setShowHypothesis(false);
+    setSelectedRecords(null);
+    setActiveSection('overview');
+  };
 
   // Track active section while scrolling for subtle nav highlight
   useEffect(() => {
@@ -93,7 +117,19 @@ export function App({
   ) {
     return (
       <div className="min-h-screen bg-canvas">
-        <InvalidJsonState anomalies={analysis.anomalies} onDownload={handleDownload} />
+        <InvalidJsonState
+          anomalies={analysis.anomalies}
+          onDownload={handleDownload}
+          onUploadJson={() => setUploadOpen(true)}
+          onResetSample={isCustomDataset ? handleResetSample : undefined}
+        />
+        <CustomJsonModal
+          open={uploadOpen}
+          isCustomDataset={isCustomDataset}
+          onClose={() => setUploadOpen(false)}
+          onLoadJson={handleLoadCustomJson}
+          onResetSample={handleResetSample}
+        />
       </div>
     );
   }
@@ -104,6 +140,15 @@ export function App({
         <EmptyCompanyState
           companyName={analysis.metadata.company}
           onDownload={handleDownload}
+          onUploadJson={() => setUploadOpen(true)}
+          onResetSample={isCustomDataset ? handleResetSample : undefined}
+        />
+        <CustomJsonModal
+          open={uploadOpen}
+          isCustomDataset={isCustomDataset}
+          onClose={() => setUploadOpen(false)}
+          onLoadJson={handleLoadCustomJson}
+          onResetSample={handleResetSample}
         />
       </div>
     );
@@ -115,10 +160,27 @@ export function App({
         analysis={analysis}
         activeSection={activeSection}
         onDownload={handleDownload}
+        onOpenUpload={() => setUploadOpen(true)}
         downloadNotice={downloadNotice}
       />
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-8 lg:px-8">
+        {isCustomDataset && (
+          <div className="flex flex-col gap-2 rounded-lg border border-navy/20 bg-navy-soft px-4 py-2.5 text-xs text-navy sm:flex-row sm:items-center sm:justify-between">
+            <p className="min-w-0 truncate">
+              Viewing custom dataset: <strong className="font-semibold">{customSource.label}</strong>{' '}
+              ({analysis.counts.rawRecords} records)
+            </p>
+            <button
+              type="button"
+              onClick={handleResetSample}
+              className="shrink-0 cursor-pointer self-start rounded border border-navy/30 bg-surface px-2.5 py-1 text-xs font-medium text-navy transition-colors hover:bg-subtle sm:self-auto"
+            >
+              Reset to Tarangini sample
+            </button>
+          </div>
+        )}
+
         <ExecutiveSummary
           analysis={analysis}
           displayUnit={displayUnit}
@@ -175,6 +237,14 @@ export function App({
         records={selectedRecords}
         anomalies={analysis.anomalies}
         onClose={() => setSelectedRecords(null)}
+      />
+
+      <CustomJsonModal
+        open={uploadOpen}
+        isCustomDataset={isCustomDataset}
+        onClose={() => setUploadOpen(false)}
+        onLoadJson={handleLoadCustomJson}
+        onResetSample={handleResetSample}
       />
     </div>
   );
